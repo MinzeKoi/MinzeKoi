@@ -11,7 +11,6 @@
 | 仓库封面图 | `assets/social-preview-nixos-config.png` | `1280×640`，可直接上传为 `NixOS-Configuration-Public` Social Preview |
 | 交互式主题/Quote | `scripts/update_theme.py` + `interact.yml` | 访客点徽章开 Issue 自动切换配色或随机换 Quote |
 | 互动访客签到墙 | `scripts/update_guestbook.py` + `guestbook.yml` | `$ last -n 8` 自动记录访客、过滤注入并关闭 Issue |
-| WakaTime 进度条 | `scripts/update_wakatime.py` + `wakatime.yml` | 配置 Secret 后每日自动更新 ASCII 进度条 |
 | 本地完整预览 | `docs/preview.html` | 双击用浏览器打开即可切换深浅色预览全套成品 |
 
 ---
@@ -62,10 +61,7 @@ git push -u origin main
 
 ---
 
-## 6. 可选 Secret / Variable（接实时数据）
-
-### WakaTime 编程时长进度条
-- 在 **Settings → Secrets and variables → Actions → Secrets** 新增 `WAKATIME_API_KEY`。
+## 6. 可选 Secret / Variable
 
 ### 可选 `lowlighter/metrics` 静态全景图
 - `.github/workflows/metrics.yml` 已备好模板，需要配置 `METRICS_TOKEN` 后在 Actions 手动触发。

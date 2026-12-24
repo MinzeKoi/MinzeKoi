@@ -130,20 +130,6 @@
 
 ---
 
-### `❯ wakatime --last-7-days --bars`
-
-<!-- WAKATIME:START -->
-```text
-VibeCoding   ████████░░░░░░░░░░░░    42.0%  (Gemini assisted)
-Nix          ██████░░░░░░░░░░░░░░    28.5%  (declarative rice)
-Python       ███░░░░░░░░░░░░░░░░░    15.0%  (automation scripts)
-Shell        ██░░░░░░░░░░░░░░░░░░     9.5%  (daily CLI)
-Markdown     █░░░░░░░░░░░░░░░░░░░     5.0%  (notes & docs)
-```
-<!-- WAKATIME:END -->
-
----
-
 ### `❯ last -n 8  # Visitor Guestbook`
 
 <p>
