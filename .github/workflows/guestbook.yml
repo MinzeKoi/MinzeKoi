@@ -1,0 +1,61 @@
+name: Log Terminal Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  log-guestbook:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'guestbook') ||
+      startsWith(github.event.issue.title, 'guestbook:') ||
+      startsWith(github.event.issue.title, 'ssh guest@nixos')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update guestbook JSON and README
+        env:
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python3 scripts/update_guestbook.py
+
+      - name: Commit and push guestbook update
+        run: |
+          if [ -n "$(git status --porcelain data/guestbook.json README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/guestbook.json README.md
+            git commit -m "chore(guestbook): log session for @${{ github.actor }}"
+            git push
+          else
+            echo "No guestbook changes to commit."
+          fi
+
+      - name: Reply and close guestbook issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const user = context.payload.issue.user.login;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `[ok] session logged to \`/var/log/wtmp\` — thanks @${user}!`,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed",
+              state_reason: "completed",
+            });

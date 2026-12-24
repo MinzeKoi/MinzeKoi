@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-label="Pinned Repository: MinzeKoi/NixOS-Configuration-Public">
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .owner { font-size: 14px; fill: #57606A; }
+    .repo { font-size: 15.5px; font-weight: 700; fill: #5277C3; }
+    .desc { font-size: 12.5px; fill: #1F2328; }
+    .meta { font-size: 11.5px; fill: #57606A; }
+    .pill { font-size: 10.5px; font-weight: 600; fill: #5277C3; }
+  </style>
+
+  <rect x="2" y="2" width="876" height="110" rx="12" ry="12" fill="#F6F8FA" stroke="#3A5BA0" stroke-width="1.4" />
+  <rect x="2" y="18" width="4" height="78" rx="2" fill="#5277C3" />
+
+  <!-- Repo Icon -->
+  <g transform="translate(24, 21)" fill="none" stroke="#5277C3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 2h10a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
+    <path d="M2 12h14" />
+  </g>
+
+  <text x="50" y="34" class="mono"><tspan class="owner">MinzeKoi / </tspan><tspan class="repo">NixOS-Configuration-Public</tspan></text>
+
+  <!-- Right Tag Pills -->
+  <rect x="650" y="18" width="66" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
+  <text x="683" y="33" text-anchor="middle" class="mono pill">Flakes</text>
+  <rect x="724" y="18" width="54" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
+  <text x="751" y="33" text-anchor="middle" class="mono pill">Niri</text>
+  <rect x="786" y="18" width="72" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
+  <text x="822" y="33" text-anchor="middle" class="mono pill">Wayland</text>
+
+  <!-- Description -->
+  <text x="26" y="64" class="mono desc">Declarative NixOS Flakes + Niri scrollable-tiling Wayland configuration</text>
+
+  <!-- Footer Metadata -->
+  <circle cx="31" cy="89" r="5" fill="#7EBAE4" />
+  <text x="42" y="93" class="mono meta">Nix</text>
+  <text x="108" y="93" class="mono meta">★ 15</text>
+  <text x="172" y="93" class="mono meta">⑂ 2</text>
+  <text x="854" y="93" text-anchor="end" class="mono meta">updated · 2026-12-24</text>
+</svg>

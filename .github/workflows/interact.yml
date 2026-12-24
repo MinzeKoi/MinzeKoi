@@ -1,0 +1,62 @@
+name: Interactive Terminal Theme & Quote Switcher
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  interact:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'theme') ||
+      startsWith(github.event.issue.title, 'theme:') ||
+      startsWith(github.event.issue.title, 'quote:')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply theme or quote update
+        env:
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python3 scripts/update_theme.py
+
+      - name: Commit and push terminal state & SVGs
+        run: |
+          if [ -n "$(git status --porcelain data/terminal_state.json assets/nix-terminal-*.svg)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/terminal_state.json assets/nix-terminal-dark.svg assets/nix-terminal-light.svg
+            git commit -m "chore(theme): updated by @${{ github.actor }}"
+            git push
+          else
+            echo "No terminal theme changes to commit."
+          fi
+
+      - name: Reply and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const user = context.payload.issue.user.login;
+            const title = context.payload.issue.title;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `[ok] applied \`${title}\` — thanks @${user}!`,
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed",
+              state_reason: "completed",
+            });

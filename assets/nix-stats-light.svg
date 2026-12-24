@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" role="img" aria-label="MinzeKoi NixOS GitHub Stats and Top Languages">
+  <defs>
+    <clipPath id="stats-clip-light">
+      <rect x="2" y="2" width="876" height="256" rx="12" ry="12" />
+    </clipPath>
+    <linearGradient id="thermal-grad-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3A5BA0" />
+      <stop offset="100%" stop-color="#5277C3" />
+    </linearGradient>
+  </defs>
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hdr { font-size: 12px; fill: #57606A; }
+    .hdr-cmd { font-size: 12px; font-weight: 700; fill: #5277C3; }
+    .m-label { font-size: 10.5px; font-weight: 600; fill: #57606A; letter-spacing: 0.6px; }
+    .m-val { font-size: 20px; font-weight: 700; fill: #1F2328; }
+    .sec { font-size: 11px; font-weight: 700; fill: #5277C3; letter-spacing: 0.6px; }
+    .l-name { font-size: 12px; fill: #1F2328; }
+    .l-pct { font-size: 12px; fill: #57606A; }
+    .th-text { font-size: 11.5px; fill: #57606A; }
+    .th-val { font-size: 11.5px; font-weight: 700; fill: #1A7F37; }
+  </style>
+
+  <rect x="2" y="2" width="876" height="256" rx="12" ry="12" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1.5" />
+  <g clip-path="url(#stats-clip-light)">
+    <rect x="2" y="2" width="876" height="36" fill="#F6F8FA" />
+    <line x1="2" y1="38" x2="878" y2="38" stroke="#D0D7DE" stroke-width="1" />
+  </g>
+
+  <text x="20" y="24" class="mono hdr-cmd">$ nix-stat --all --thermal</text>
+  <text x="856" y="24" text-anchor="end" class="mono hdr">snapshot · 2026-12-24 · zero-cdn svg</text>
+
+  <!-- Left Half: Metric Grid -->
+  <rect x="28" y="62" width="182" height="54" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="42" y="82" class="mono m-label">TOTAL STARS</text>
+  <text x="42" y="104" class="mono m-val">24</text>
+  <rect x="224" y="62" width="182" height="54" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="238" y="82" class="mono m-label">PUBLIC REPOS</text>
+  <text x="238" y="104" class="mono m-val">8</text>
+  <rect x="28" y="128" width="182" height="54" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="42" y="148" class="mono m-label">FOLLOWERS</text>
+  <text x="42" y="170" class="mono m-val">12</text>
+  <rect x="224" y="128" width="182" height="54" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="238" y="148" class="mono m-label">TOTAL FORKS</text>
+  <text x="238" y="170" class="mono m-val">4</text>
+
+  <!-- Thermal Efficiency Bar -->
+  <rect x="28" y="194" width="378" height="46" rx="8" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1" />
+  <text x="42" y="213" class="mono th-text">CARNOT η = 1 - Tc/Th</text>
+  <text x="392" y="213" text-anchor="end" class="mono th-val">38.0% nominal</text>
+  <rect x="42" y="222" width="350" height="8" rx="4" fill="#E1E6EC" />
+  <rect x="42" y="222" width="132.6" height="8" rx="4" fill="url(#thermal-grad-light)" />
+
+  <!-- Vertical Divider -->
+  <line x1="436" y1="56" x2="436" y2="240" stroke="#D0D7DE" stroke-width="1" stroke-dasharray="3,4" />
+
+  <!-- Right Half: Top Languages -->
+  <text x="468" y="65" class="mono sec">TOP LANGUAGES</text>
+  <text x="850" y="65" text-anchor="end" class="mono hdr">by repo bytes</text>
+  <circle cx="473" cy="80" r="4.5" fill="#7EBAE4" />
+  <text x="486" y="84" class="mono l-name">Nix</text>
+  <rect x="582" y="74" width="206" height="10" rx="5" fill="#E1E6EC" />
+  <rect x="582" y="74" width="99.9" height="10" rx="5" fill="#7EBAE4" />
+  <text x="850" y="84" text-anchor="end" class="mono l-pct">48.5%</text>
+  <circle cx="473" cy="108" r="4.5" fill="#5277C3" />
+  <text x="486" y="112" class="mono l-name">Python</text>
+  <rect x="582" y="102" width="206" height="10" rx="5" fill="#E1E6EC" />
+  <rect x="582" y="102" width="43.3" height="10" rx="5" fill="#5277C3" />
+  <text x="850" y="112" text-anchor="end" class="mono l-pct">21.0%</text>
+  <circle cx="473" cy="136" r="4.5" fill="#73DACA" />
+  <text x="486" y="140" class="mono l-name">Shell</text>
+  <rect x="582" y="130" width="206" height="10" rx="5" fill="#E1E6EC" />
+  <rect x="582" y="130" width="25.8" height="10" rx="5" fill="#73DACA" />
+  <text x="850" y="140" text-anchor="end" class="mono l-pct">12.5%</text>
+  <circle cx="473" cy="164" r="4.5" fill="#56D364" />
+  <text x="486" y="168" class="mono l-name">Markdown</text>
+  <rect x="582" y="158" width="206" height="10" rx="5" fill="#E1E6EC" />
+  <rect x="582" y="158" width="20.6" height="10" rx="5" fill="#56D364" />
+  <text x="850" y="168" text-anchor="end" class="mono l-pct">10.0%</text>
+  <circle cx="473" cy="192" r="4.5" fill="#BB9AF7" />
+  <text x="486" y="196" class="mono l-name">Lua</text>
+  <rect x="582" y="186" width="206" height="10" rx="5" fill="#E1E6EC" />
+  <rect x="582" y="186" width="10.3" height="10" rx="5" fill="#BB9AF7" />
+  <text x="850" y="196" text-anchor="end" class="mono l-pct"> 5.0%</text>
+  <circle cx="473" cy="220" r="4.5" fill="#8B949E" />
+  <text x="486" y="224" class="mono l-name">Other</text>
+  <rect x="582" y="214" width="206" height="10" rx="5" fill="#E1E6EC" />
+  <rect x="582" y="214" width="6.2" height="10" rx="5" fill="#8B949E" />
+  <text x="850" y="224" text-anchor="end" class="mono l-pct"> 3.0%</text>
+</svg>

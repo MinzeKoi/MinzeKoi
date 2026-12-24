@@ -1,0 +1,26 @@
+name: "Terminal Guestbook ($ ssh guest@nixos)"
+description: "Sign MinzeKoi's profile guestbook — your entry will be appended to $ last -n 8 automatically."
+title: "ssh guest@nixos"
+labels: ["guestbook"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for stopping by! Fill in the fields below and submit this issue.
+        GitHub Actions will log your session into `README.md` (`$ last -n 8`) and automatically close this issue.
+  - type: input
+    id: distro
+    attributes:
+      label: OS / Distro
+      description: What OS or distro are you running? (optional, max 20 chars)
+      placeholder: NixOS / Arch / macOS / Windows
+    validations:
+      required: false
+  - type: input
+    id: message
+    attributes:
+      label: Message
+      description: Leave a short note for the terminal log (max 60 chars, plain text).
+      placeholder: Nice NixOS + Niri setup!
+    validations:
+      required: true

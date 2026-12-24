@@ -1,0 +1,330 @@
+#!/usr/bin/env python3
+"""Generate native NixOS-styled GitHub stats & repo pin SVGs (zero external CDN)."""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+from pathlib import Path
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS_DIR = ROOT / "assets"
+CACHE_PATH = ROOT / "data" / "stats_cache.json"
+
+USERNAME = "MinzeKoi"
+TARGET_REPO = "NixOS-Configuration-Public"
+
+FONT_STACK = (
+    "'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Liberation Mono', "
+    "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+)
+
+LANG_COLORS = {
+    "Nix": "#7EBAE4",
+    "Python": "#5277C3",
+    "Shell": "#73DACA",
+    "Markdown": "#56D364",
+    "Lua": "#BB9AF7",
+    "TypeScript": "#3178C6",
+    "JavaScript": "#E0AF68",
+    "Rust": "#DEA584",
+    "C": "#8B949E",
+    "C++": "#F34B7D",
+    "HTML": "#E34C26",
+    "CSS": "#563D7C",
+}
+
+THEMES = {
+    "dark": {
+        "bg": "#0D1117",
+        "card_bg": "#161B22",
+        "header_bg": "#161B22",
+        "border": "#30363D",
+        "accent": "#7EBAE4",
+        "accent2": "#5277C3",
+        "text": "#E6EDF3",
+        "muted": "#8B949E",
+        "track": "#21262D",
+        "online": "#56D364",
+        "pill_bg": "#1F2A3C",
+    },
+    "light": {
+        "bg": "#FFFFFF",
+        "card_bg": "#F6F8FA",
+        "header_bg": "#F6F8FA",
+        "border": "#D0D7DE",
+        "accent": "#5277C3",
+        "accent2": "#3A5BA0",
+        "text": "#1F2328",
+        "muted": "#57606A",
+        "track": "#E1E6EC",
+        "online": "#1A7F37",
+        "pill_bg": "#E8F1FA",
+    },
+}
+
+
+def github_get(url: str) -> object:
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "MinzeKoi-Profile-Stats",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_live_stats() -> dict | None:
+    try:
+        user = github_get(f"https://api.github.com/users/{USERNAME}")
+        repos = github_get(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner")
+        if not isinstance(user, dict) or not isinstance(repos, list):
+            return None
+
+        own_repos = [r for r in repos if isinstance(r, dict) and not r.get("fork")]
+        total_stars = sum(int(r.get("stargazers_count") or 0) for r in own_repos)
+        total_forks = sum(int(r.get("forks_count") or 0) for r in own_repos)
+
+        # Aggregate language breakdown via repo language bytes (up to 15 repos).
+        lang_bytes: dict[str, int] = {}
+        for r in own_repos[:15]:
+            lang_url = r.get("languages_url")
+            if not lang_url:
+                continue
+            try:
+                langs = github_get(str(lang_url))
+                if isinstance(langs, dict):
+                    for name, count in langs.items():
+                        lang_bytes[name] = lang_bytes.get(name, 0) + int(count or 0)
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+                continue
+
+        total_bytes = sum(lang_bytes.values())
+        languages = []
+        if total_bytes > 0:
+            sorted_langs = sorted(lang_bytes.items(), key=lambda x: x[1], reverse=True)
+            top = sorted_langs[:5]
+            other_bytes = sum(v for _, v in sorted_langs[5:])
+            for name, b in top:
+                pct = round(b * 100.0 / total_bytes, 1)
+                languages.append(
+                    {"name": name, "pct": pct, "color": LANG_COLORS.get(name, "#8B949E")}
+                )
+            if other_bytes > 0:
+                languages.append(
+                    {
+                        "name": "Other",
+                        "pct": round(other_bytes * 100.0 / total_bytes, 1),
+                        "color": "#8B949E",
+                    }
+                )
+
+        target_info = next((r for r in repos if r.get("name") == TARGET_REPO), None)
+        if target_info:
+            repo_data = {
+                "name": TARGET_REPO,
+                "description": str(
+                    target_info.get("description")
+                    or "Declarative NixOS Flakes + Niri scrollable-tiling Wayland configuration"
+                )[:74],
+                "language": str(target_info.get("language") or "Nix"),
+                "stars": int(target_info.get("stargazers_count") or 0),
+                "forks": int(target_info.get("forks_count") or 0),
+                "updated": str(target_info.get("pushed_at") or "")[:10] or "2026-12-24",
+            }
+        else:
+            repo_data = load_cache()["repo"]
+
+        return {
+            "updated": str(user.get("updated_at") or "")[:10] or "2026-12-24",
+            "followers": int(user.get("followers") or 0),
+            "public_repos": int(user.get("public_repos") or len(own_repos)),
+            "total_stars": total_stars,
+            "total_forks": total_forks,
+            "repo": repo_data,
+            "languages": languages or load_cache()["languages"],
+        }
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        print(f"[warn] Live GitHub fetch failed ({exc}); using cached stats.")
+        return None
+
+
+def load_cache() -> dict:
+    return json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+
+
+def render_stats_svg(theme_name: str, stats: dict) -> str:
+    p = THEMES[theme_name]
+
+    metric_cards = [
+        ("TOTAL STARS", str(stats["total_stars"]), 28, 62),
+        ("PUBLIC REPOS", str(stats["public_repos"]), 224, 62),
+        ("FOLLOWERS", str(stats["followers"]), 28, 128),
+        ("TOTAL FORKS", str(stats["total_forks"]), 224, 128),
+    ]
+    metrics_svg = "\n".join(
+        f'  <rect x="{x}" y="{y}" width="182" height="54" rx="8" fill="{p["card_bg"]}" stroke="{p["border"]}" stroke-width="1" />\n'
+        f'  <text x="{x + 14}" y="{y + 20}" class="mono m-label">{label}</text>\n'
+        f'  <text x="{x + 14}" y="{y + 42}" class="mono m-val">{html.escape(val)}</text>'
+        for label, val, x, y in metric_cards
+    )
+
+    # Top languages bars on right column
+    lang_rows = []
+    bar_x = 468
+    bar_w = 382
+    start_y = 84
+    step_y = 28
+    for idx, item in enumerate(stats["languages"][:6]):
+        y = start_y + idx * step_y
+        name = html.escape(str(item["name"]))
+        pct = max(0.0, min(100.0, float(item["pct"])))
+        color = str(item.get("color") or p["accent"])
+        fill_w = max(4.0, (bar_w - 176) * (pct / 100.0))
+        lang_rows.append(
+            f'  <circle cx="{bar_x + 5}" cy="{y - 4}" r="4.5" fill="{color}" />\n'
+            f'  <text x="{bar_x + 18}" y="{y}" class="mono l-name">{name}</text>\n'
+            f'  <rect x="{bar_x + 114}" y="{y - 10}" width="{bar_w - 176}" height="10" rx="5" fill="{p["track"]}" />\n'
+            f'  <rect x="{bar_x + 114}" y="{y - 10}" width="{fill_w:.1f}" height="10" rx="5" fill="{color}" />\n'
+            f'  <text x="{bar_x + bar_w}" y="{y}" text-anchor="end" class="mono l-pct">{pct:4.1f}%</text>'
+        )
+    langs_svg = "\n".join(lang_rows)
+
+    # Thermal efficiency bar (Carnot joke: 38.0%)
+    eff_pct = 38.0
+    eff_track_w = 378
+    eff_fill_w = eff_track_w * (eff_pct / 100.0)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" role="img" aria-label="MinzeKoi NixOS GitHub Stats and Top Languages">
+  <defs>
+    <clipPath id="stats-clip-{theme_name}">
+      <rect x="2" y="2" width="876" height="256" rx="12" ry="12" />
+    </clipPath>
+    <linearGradient id="thermal-grad-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{p["accent2"]}" />
+      <stop offset="100%" stop-color="{p["accent"]}" />
+    </linearGradient>
+  </defs>
+  <style>
+    .mono {{ font-family: {FONT_STACK}; }}
+    .hdr {{ font-size: 12px; fill: {p["muted"]}; }}
+    .hdr-cmd {{ font-size: 12px; font-weight: 700; fill: {p["accent"]}; }}
+    .m-label {{ font-size: 10.5px; font-weight: 600; fill: {p["muted"]}; letter-spacing: 0.6px; }}
+    .m-val {{ font-size: 20px; font-weight: 700; fill: {p["text"]}; }}
+    .sec {{ font-size: 11px; font-weight: 700; fill: {p["accent"]}; letter-spacing: 0.6px; }}
+    .l-name {{ font-size: 12px; fill: {p["text"]}; }}
+    .l-pct {{ font-size: 12px; fill: {p["muted"]}; }}
+    .th-text {{ font-size: 11.5px; fill: {p["muted"]}; }}
+    .th-val {{ font-size: 11.5px; font-weight: 700; fill: {p["online"]}; }}
+  </style>
+
+  <rect x="2" y="2" width="876" height="256" rx="12" ry="12" fill="{p["bg"]}" stroke="{p["border"]}" stroke-width="1.5" />
+  <g clip-path="url(#stats-clip-{theme_name})">
+    <rect x="2" y="2" width="876" height="36" fill="{p["header_bg"]}" />
+    <line x1="2" y1="38" x2="878" y2="38" stroke="{p["border"]}" stroke-width="1" />
+  </g>
+
+  <text x="20" y="24" class="mono hdr-cmd">$ nix-stat --all --thermal</text>
+  <text x="856" y="24" text-anchor="end" class="mono hdr">snapshot · {html.escape(str(stats["updated"]))} · zero-cdn svg</text>
+
+  <!-- Left Half: Metric Grid -->
+{metrics_svg}
+
+  <!-- Thermal Efficiency Bar -->
+  <rect x="28" y="194" width="378" height="46" rx="8" fill="{p["card_bg"]}" stroke="{p["border"]}" stroke-width="1" />
+  <text x="42" y="213" class="mono th-text">CARNOT η = 1 - Tc/Th</text>
+  <text x="392" y="213" text-anchor="end" class="mono th-val">38.0% nominal</text>
+  <rect x="42" y="222" width="{eff_track_w - 28}" height="8" rx="4" fill="{p["track"]}" />
+  <rect x="42" y="222" width="{eff_fill_w - 11:.1f}" height="8" rx="4" fill="url(#thermal-grad-{theme_name})" />
+
+  <!-- Vertical Divider -->
+  <line x1="436" y1="56" x2="436" y2="240" stroke="{p["border"]}" stroke-width="1" stroke-dasharray="3,4" />
+
+  <!-- Right Half: Top Languages -->
+  <text x="468" y="65" class="mono sec">TOP LANGUAGES</text>
+  <text x="850" y="65" text-anchor="end" class="mono hdr">by repo bytes</text>
+{langs_svg}
+</svg>
+"""
+
+
+def render_repo_card_svg(theme_name: str, repo: dict) -> str:
+    p = THEMES[theme_name]
+    name = html.escape(str(repo["name"]))
+    desc = html.escape(str(repo["description"]))
+    lang = html.escape(str(repo.get("language") or "Nix"))
+    lang_color = LANG_COLORS.get(str(repo.get("language") or "Nix"), p["accent"])
+    stars = int(repo.get("stars") or 0)
+    forks = int(repo.get("forks") or 0)
+    updated = html.escape(str(repo.get("updated") or "2026-12-24"))
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-label="Pinned Repository: MinzeKoi/{name}">
+  <style>
+    .mono {{ font-family: {FONT_STACK}; }}
+    .owner {{ font-size: 14px; fill: {p["muted"]}; }}
+    .repo {{ font-size: 15.5px; font-weight: 700; fill: {p["accent"]}; }}
+    .desc {{ font-size: 12.5px; fill: {p["text"]}; }}
+    .meta {{ font-size: 11.5px; fill: {p["muted"]}; }}
+    .pill {{ font-size: 10.5px; font-weight: 600; fill: {p["accent"]}; }}
+  </style>
+
+  <rect x="2" y="2" width="876" height="110" rx="12" ry="12" fill="{p["card_bg"]}" stroke="{p["accent2"]}" stroke-width="1.4" />
+  <rect x="2" y="18" width="4" height="78" rx="2" fill="{p["accent"]}" />
+
+  <!-- Repo Icon -->
+  <g transform="translate(24, 21)" fill="none" stroke="{p["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 2h10a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
+    <path d="M2 12h14" />
+  </g>
+
+  <text x="50" y="34" class="mono"><tspan class="owner">MinzeKoi / </tspan><tspan class="repo">{name}</tspan></text>
+
+  <!-- Right Tag Pills -->
+  <rect x="650" y="18" width="66" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["accent2"]}" stroke-width="0.9" />
+  <text x="683" y="33" text-anchor="middle" class="mono pill">Flakes</text>
+  <rect x="724" y="18" width="54" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["accent2"]}" stroke-width="0.9" />
+  <text x="751" y="33" text-anchor="middle" class="mono pill">Niri</text>
+  <rect x="786" y="18" width="72" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["accent2"]}" stroke-width="0.9" />
+  <text x="822" y="33" text-anchor="middle" class="mono pill">Wayland</text>
+
+  <!-- Description -->
+  <text x="26" y="64" class="mono desc">{desc}</text>
+
+  <!-- Footer Metadata -->
+  <circle cx="31" cy="89" r="5" fill="{lang_color}" />
+  <text x="42" y="93" class="mono meta">{lang}</text>
+  <text x="108" y="93" class="mono meta">★ {stars}</text>
+  <text x="172" y="93" class="mono meta">⑂ {forks}</text>
+  <text x="854" y="93" text-anchor="end" class="mono meta">updated · {updated}</text>
+</svg>
+"""
+
+
+def main() -> None:
+    offline = "--offline" in sys.argv
+    stats = None if offline else fetch_live_stats()
+    if stats is not None:
+        CACHE_PATH.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Fetched live stats and updated {CACHE_PATH}")
+    else:
+        stats = load_cache()
+        print(f"Using cached stats from {CACHE_PATH}")
+
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    for theme in ("dark", "light"):
+        stats_path = ASSETS_DIR / f"nix-stats-{theme}.svg"
+        stats_path.write_text(render_stats_svg(theme, stats), encoding="utf-8")
+        repo_path = ASSETS_DIR / f"nix-repo-card-{theme}.svg"
+        repo_path.write_text(render_repo_card_svg(theme, stats["repo"]), encoding="utf-8")
+        print(f"Wrote {stats_path} and {repo_path}")
+
+
+if __name__ == "__main__":
+    main()

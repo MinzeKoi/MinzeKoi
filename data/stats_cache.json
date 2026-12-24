@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-24",
+  "followers": 12,
+  "public_repos": 8,
+  "total_stars": 24,
+  "total_forks": 4,
+  "repo": {
+    "name": "NixOS-Configuration-Public",
+    "description": "Declarative NixOS Flakes + Niri scrollable-tiling Wayland configuration",
+    "language": "Nix",
+    "stars": 15,
+    "forks": 2,
+    "updated": "2026-12-24"
+  },
+  "languages": [
+    {"name": "Nix", "pct": 48.5, "color": "#7EBAE4"},
+    {"name": "Python", "pct": 21.0, "color": "#5277C3"},
+    {"name": "Shell", "pct": 12.5, "color": "#73DACA"},
+    {"name": "Markdown", "pct": 10.0, "color": "#56D364"},
+    {"name": "Lua", "pct": 5.0, "color": "#BB9AF7"},
+    {"name": "Other", "pct": 3.0, "color": "#8B949E"}
+  ]
+}

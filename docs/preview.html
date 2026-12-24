@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MinzeKoi · NixOS × Niri GitHub Profile Preview</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #7ebae4;
+      --accent2: #5277c3;
+      --code-bg: #161b22;
+    }
+    :root[data-theme="light"] {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #57606a;
+      --accent: #5277c3;
+      --accent2: #3a5ba0;
+      --code-bg: #f6f8fa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--accent);
+    }
+    .btn {
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent2);
+      background: transparent;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn:hover { background: rgba(126, 186, 228, 0.14); }
+    main {
+      max-width: 920px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+    .center { text-align: center; }
+    img.card {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .pill span { color: var(--accent); font-weight: 700; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+    h3 code {
+      font-size: 16px;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    details {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--surface);
+    }
+    summary {
+      cursor: pointer;
+      font-family: ui-monospace, monospace;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: var(--surface); color: var(--accent); font-family: ui-monospace, monospace; }
+    code.inline {
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>MinzeKoi/MinzeKoi — Local Profile Preview</strong>
+    <button class="btn" id="toggleTheme">Switch to Light Mode</button>
+  </div>
+
+  <main>
+    <div class="center">
+      <img class="card theme-img" data-dark="../assets/nix-terminal-dark.svg" data-light="../assets/nix-terminal-light.svg" src="../assets/nix-terminal-dark.svg" alt="NixOS Terminal Hero" />
+      <div class="badges">
+        <span class="pill"><span>●</span> Nix Ice (#7EBAE4)</span>
+        <span class="pill"><span>●</span> Niri Mint (#73DACA)</span>
+        <span class="pill"><span>●</span> Thermal Amber (#E0AF68)</span>
+        <span class="pill"><span>●</span> Gemini Violet (#BB9AF7)</span>
+        <span class="pill"><span>↻</span> Roll Quote</span>
+      </div>
+      <div class="badges">
+        <span class="pill"><span>NixOS</span> Flakes</span>
+        <span class="pill"><span>WM</span> Niri</span>
+        <span class="pill"><span>Main</span> VibeCoding (Gemini)</span>
+        <span class="pill"><span>TTY SESSIONS</span> 1,024</span>
+      </div>
+    </div>
+
+    <hr />
+
+    <h3><code>❯ ls ~/nixos-config  # Dotfiles &amp; Desktop</code></h3>
+    <img class="card theme-img" data-dark="../assets/nix-repo-card-dark.svg" data-light="../assets/nix-repo-card-light.svg" src="../assets/nix-repo-card-dark.svg" alt="Pinned Repo Card" />
+
+    <details open>
+      <summary>❯ niri msg outputs --screenshot  # 展开查看我的 Niri 桌面</summary>
+      <div style="margin-top:12px;">
+        <img class="card" src="../assets/niri-rice-preview.svg" alt="Niri Desktop Preview" />
+      </div>
+    </details>
+
+    <hr />
+
+    <h3><code>❯ nix-stat --all --thermal</code></h3>
+    <img class="card theme-img" data-dark="../assets/nix-stats-dark.svg" data-light="../assets/nix-stats-light.svg" src="../assets/nix-stats-dark.svg" alt="NixOS Stats Card" />
+    <p class="note center">（推送到 GitHub 后，此区域下方还会显示 NixOS 蓝配色的 Streak、Activity Graph 与 Contribution Snake 动态图）</p>
+
+    <hr />
+
+    <h3><code>❯ wakatime --last-7-days --bars</code></h3>
+<pre>VibeCoding   ████████░░░░░░░░░░░░    42.0%  (sample · configure WAKATIME_API_KEY)
+Nix          ██████░░░░░░░░░░░░░░    28.5%  (declarative rice)
+Python       ███░░░░░░░░░░░░░░░░░    15.0%  (automation scripts)
+Shell        ██░░░░░░░░░░░░░░░░░░     9.5%  (daily CLI)
+Markdown     █░░░░░░░░░░░░░░░░░░░     5.0%  (notes & docs)</pre>
+
+    <hr />
+
+    <h3><code>❯ last -n 8  # Visitor Guestbook</code></h3>
+    <p class="note">&gt; Total signed sessions: <strong>1</strong> (showing latest 1)</p>
+    <table>
+      <thead>
+        <tr><th>TTY</th><th>USER</th><th>DISTRO</th><th>DATE</th><th>MESSAGE</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="inline">pts/0</code></td>
+          <td>@MinzeKoi</td>
+          <td><code class="inline">NixOS + Niri</code></td>
+          <td><code class="inline">2026-12-24</code></td>
+          <td>Welcome! Everything here is declarative.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr />
+
+    <h3><code>❯ finger minzekoi  # Contacts &amp; Links</code></h3>
+    <table>
+      <tbody>
+        <tr><th>Login</th><td>@MinzeKoi</td></tr>
+        <tr><th>Dotfiles</th><td>MinzeKoi/NixOS-Configuration-Public</td></tr>
+        <tr><th>School</th><td>South China University of Technology (SCUT)</td></tr>
+        <tr><th>Major</th><td>Energy and Power Engineering</td></tr>
+      </tbody>
+    </table>
+
+    <hr />
+
+    <h3><code>❯ Social Preview Cover (1280×640 · for NixOS-Configuration-Public)</code></h3>
+    <img class="card" src="../assets/social-preview-nixos-config.png" alt="Social Preview Cover" />
+    <p class="note center">文件位置：<code>assets/social-preview-nixos-config.png</code> — 直接上传到 NixOS-Configuration-Public 仓库的 Social Preview 设置即可。</p>
+  </main>
+
+  <script>
+    const btn = document.getElementById("toggleTheme");
+    btn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.dataset.theme === "dark" ? "light" : "dark";
+      html.dataset.theme = next;
+      btn.textContent = next === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+      document.querySelectorAll(".theme-img").forEach((img) => {
+        img.src = img.dataset[next];
+      });
+    });
+  </script>
+</body>
+</html>
