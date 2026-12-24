@@ -28,12 +28,12 @@
   <text x="822" y="33" text-anchor="middle" class="mono pill">Wayland</text>
 
   <!-- Description -->
-  <text x="26" y="64" class="mono desc">Declarative NixOS Flakes + Niri scrollable-tiling Wayland configuration</text>
+  <text x="26" y="64" class="mono desc">Multi-host NixOS Flakes + Home Manager + Niri + Noctalia configuration (sa</text>
 
   <!-- Footer Metadata -->
   <circle cx="31" cy="89" r="5" fill="#7EBAE4" />
   <text x="42" y="93" class="mono meta">Nix</text>
-  <text x="108" y="93" class="mono meta">★ 15</text>
-  <text x="172" y="93" class="mono meta">⑂ 2</text>
+  <text x="108" y="93" class="mono meta">★ 1</text>
+  <text x="172" y="93" class="mono meta">⑂ 0</text>
   <text x="854" y="93" text-anchor="end" class="mono meta">updated · 2026-12-24</text>
 </svg>
