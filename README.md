@@ -67,8 +67,7 @@
 <br />
 
 <div align="center">
-  <!-- 当前展示的是高还原度预览效果图；将真实截图保存为 assets/niri-rice.png 后替换路径即可 -->
-  <img src="./assets/niri-rice-preview.svg" alt="MinzeKoi Niri Desktop Preview" width="880" />
+  <img src="./assets/niri-rice.jpg" alt="MinzeKoi Niri Desktop Rice" width="880" />
 </div>
 
 </details>
