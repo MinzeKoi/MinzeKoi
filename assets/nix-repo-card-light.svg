@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-label="Pinned Repository: MinzeKoi/NixOS-Configuration-Public">
   <style>
-    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .owner { font-size: 14px; fill: #57606A; }
     .repo { font-size: 15.5px; font-weight: 700; fill: #5277C3; }
-    .desc { font-size: 12.5px; fill: #1F2328; }
+    .desc { font-size: 12.2px; fill: #1F2328; }
     .meta { font-size: 11.5px; fill: #57606A; }
     .pill { font-size: 10.5px; font-weight: 600; fill: #5277C3; }
   </style>
@@ -20,20 +20,20 @@
   <text x="50" y="34" class="mono"><tspan class="owner">MinzeKoi / </tspan><tspan class="repo">NixOS-Configuration-Public</tspan></text>
 
   <!-- Right Tag Pills -->
-  <rect x="650" y="18" width="66" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
-  <text x="683" y="33" text-anchor="middle" class="mono pill">Flakes</text>
-  <rect x="724" y="18" width="54" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
-  <text x="751" y="33" text-anchor="middle" class="mono pill">Niri</text>
-  <rect x="786" y="18" width="72" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
-  <text x="822" y="33" text-anchor="middle" class="mono pill">Wayland</text>
+  <rect x="649" y="18" width="67" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
+  <text x="682.5" y="33" text-anchor="middle" class="mono pill">Flakes</text>
+  <rect x="724" y="18" width="52" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
+  <text x="750.0" y="33" text-anchor="middle" class="mono pill">Niri</text>
+  <rect x="784" y="18" width="74" height="22" rx="11" fill="#E8F1FA" stroke="#3A5BA0" stroke-width="0.9" />
+  <text x="821.0" y="33" text-anchor="middle" class="mono pill">Wayland</text>
 
   <!-- Description -->
-  <text x="26" y="64" class="mono desc">Multi-host NixOS Flakes + Home Manager + Niri + Noctalia configuration (sa</text>
+  <text x="26" y="64" class="mono desc">Multi-host NixOS Flakes + Home Manager + Niri + Noctalia configuration (sanitized public…</text>
 
   <!-- Footer Metadata -->
   <circle cx="31" cy="89" r="5" fill="#7EBAE4" />
   <text x="42" y="93" class="mono meta">Nix</text>
-  <text x="108" y="93" class="mono meta">★ 1</text>
-  <text x="172" y="93" class="mono meta">⑂ 0</text>
+  <text x="116" y="93" class="mono meta">★ 1</text>
+  <text x="180" y="93" class="mono meta">⑂ 0</text>
   <text x="854" y="93" text-anchor="end" class="mono meta">updated · 2026-12-24</text>
 </svg>

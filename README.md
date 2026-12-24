@@ -46,18 +46,30 @@
 
 ---
 
-### `❯ ls ~/nixos-config  # Dotfiles & Desktop`
+### `❯ ls ~/projects  # Featured Repos & Desktop`
 
 <div align="center">
 
-<!-- Native Zero-CDN Pinned Repo Card -->
-<a href="https://github.com/MinzeKoi/NixOS-Configuration-Public">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/nix-repo-card-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/nix-repo-card-light.svg" />
-    <img alt="MinzeKoi/NixOS-Configuration-Public" src="./assets/nix-repo-card-dark.svg" width="880" />
-  </picture>
-</a>
+<!-- Native Zero-CDN Pinned Repo Cards -->
+<p>
+  <a href="https://github.com/MinzeKoi/Swipe-Review">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/repo-swipe-review-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/repo-swipe-review-light.svg" />
+      <img alt="MinzeKoi/Swipe-Review" src="./assets/repo-swipe-review-dark.svg" width="880" />
+    </picture>
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/MinzeKoi/NixOS-Configuration-Public">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/nix-repo-card-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/nix-repo-card-light.svg" />
+      <img alt="MinzeKoi/NixOS-Configuration-Public" src="./assets/nix-repo-card-dark.svg" width="880" />
+    </picture>
+  </a>
+</p>
 
 </div>
 

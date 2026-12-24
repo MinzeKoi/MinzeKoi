@@ -4,13 +4,23 @@
   "public_repos": 9,
   "total_stars": 9,
   "total_forks": 2,
-  "repo": {
-    "name": "NixOS-Configuration-Public",
-    "description": "Multi-host NixOS Flakes + Home Manager + Niri + Noctalia configuration (sa",
-    "language": "Nix",
-    "stars": 1,
-    "forks": 0,
-    "updated": "2026-12-24"
+  "repos": {
+    "Swipe-Review": {
+      "name": "Swipe-Review",
+      "description": "Swipe-Review: AI-led swipeable card-stream study skill 把厚厚的 PDF 和长讲义，拆成一叠能左右…",
+      "language": "Python",
+      "stars": 6,
+      "forks": 2,
+      "updated": "2026-12-23"
+    },
+    "NixOS-Configuration-Public": {
+      "name": "NixOS-Configuration-Public",
+      "description": "Multi-host NixOS Flakes + Home Manager + Niri + Noctalia configuration (sanitized public…",
+      "language": "Nix",
+      "stars": 1,
+      "forks": 0,
+      "updated": "2026-12-24"
+    }
   },
   "languages": [
     {

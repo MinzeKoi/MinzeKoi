@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-label="Pinned Repository: MinzeKoi/Swipe-Review">
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .owner { font-size: 14px; fill: #8B949E; }
+    .repo { font-size: 15.5px; font-weight: 700; fill: #7EBAE4; }
+    .desc { font-size: 12.2px; fill: #E6EDF3; }
+    .meta { font-size: 11.5px; fill: #8B949E; }
+    .pill { font-size: 10.5px; font-weight: 600; fill: #7EBAE4; }
+  </style>
+
+  <rect x="2" y="2" width="876" height="110" rx="12" ry="12" fill="#161B22" stroke="#5277C3" stroke-width="1.4" />
+  <rect x="2" y="18" width="4" height="78" rx="2" fill="#7EBAE4" />
+
+  <!-- Repo Icon -->
+  <g transform="translate(24, 21)" fill="none" stroke="#7EBAE4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 2h10a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
+    <path d="M2 12h14" />
+  </g>
+
+  <text x="50" y="34" class="mono"><tspan class="owner">MinzeKoi / </tspan><tspan class="repo">Swipe-Review</tspan></text>
+
+  <!-- Right Tag Pills -->
+  <rect x="641" y="18" width="81" height="22" rx="11" fill="#1F2A3C" stroke="#5277C3" stroke-width="0.9" />
+  <text x="681.5" y="33" text-anchor="middle" class="mono pill">AI Study</text>
+  <rect x="730" y="18" width="60" height="22" rx="11" fill="#1F2A3C" stroke="#5277C3" stroke-width="0.9" />
+  <text x="760.0" y="33" text-anchor="middle" class="mono pill">Cards</text>
+  <rect x="798" y="18" width="60" height="22" rx="11" fill="#1F2A3C" stroke="#5277C3" stroke-width="0.9" />
+  <text x="828.0" y="33" text-anchor="middle" class="mono pill">Skill</text>
+
+  <!-- Description -->
+  <text x="26" y="64" class="mono desc">Swipe-Review: AI-led swipeable card-stream study skill 把厚厚的 PDF 和长讲义，拆成一叠能左右…</text>
+
+  <!-- Footer Metadata -->
+  <circle cx="31" cy="89" r="5" fill="#5277C3" />
+  <text x="42" y="93" class="mono meta">Python</text>
+  <text x="116" y="93" class="mono meta">★ 6</text>
+  <text x="180" y="93" class="mono meta">⑂ 2</text>
+  <text x="854" y="93" text-anchor="end" class="mono meta">updated · 2026-12-23</text>
+</svg>

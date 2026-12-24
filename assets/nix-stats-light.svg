@@ -9,7 +9,7 @@
     </linearGradient>
   </defs>
   <style>
-    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Liberation Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .hdr { font-size: 12px; fill: #57606A; }
     .hdr-cmd { font-size: 12px; font-weight: 700; fill: #5277C3; }
     .m-label { font-size: 10.5px; font-weight: 600; fill: #57606A; letter-spacing: 0.6px; }

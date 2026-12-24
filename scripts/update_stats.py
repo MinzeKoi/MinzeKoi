@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate native NixOS-styled GitHub stats & repo pin SVGs (zero external CDN)."""
+"""Generate native NixOS-styled GitHub stats & featured repo pin SVGs (zero external CDN)."""
 
 from __future__ import annotations
 
@@ -16,11 +16,27 @@ ASSETS_DIR = ROOT / "assets"
 CACHE_PATH = ROOT / "data" / "stats_cache.json"
 
 USERNAME = "MinzeKoi"
-TARGET_REPO = "NixOS-Configuration-Public"
+
+FEATURED_REPOS: list[dict] = [
+    {
+        "name": "Swipe-Review",
+        "asset_prefix": "repo-swipe-review",
+        "pills": ["AI Study", "Cards", "Skill"],
+        "default_desc": "AI-led swipeable card-stream study skill 把厚厚的 PDF 和长讲义，拆成一叠能左右滑的交互式 HTML 课程。",
+        "default_lang": "Python",
+    },
+    {
+        "name": "NixOS-Configuration-Public",
+        "asset_prefix": "nix-repo-card",
+        "pills": ["Flakes", "Niri", "Wayland"],
+        "default_desc": "Declarative NixOS Flakes + Niri scrollable-tiling Wayland configuration",
+        "default_lang": "Nix",
+    },
+]
 
 FONT_STACK = (
-    "'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Liberation Mono', "
-    "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    "'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Noto Sans CJK SC', "
+    "'WenQuanYi Micro Hei', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 )
 
 LANG_COLORS = {
@@ -68,6 +84,36 @@ THEMES = {
 }
 
 
+def char_width(ch: str) -> int:
+    return 2 if ord(ch) > 0x2E7F else 1
+
+
+def truncate_display(text: str, max_units: int = 94) -> str:
+    """Truncate text by terminal display width, avoiding mid-ASCII-word breaks."""
+    cleaned = " ".join(text.split())
+    total = sum(char_width(c) for c in cleaned)
+    if total <= max_units:
+        return cleaned
+
+    budget = max_units - 2
+    acc = 0
+    cut = 0
+    for idx, ch in enumerate(cleaned):
+        w = char_width(ch)
+        if acc + w > budget:
+            break
+        acc += w
+        cut = idx + 1
+
+    # Avoid chopping an ASCII word in half when a nearby space exists.
+    prefix = cleaned[:cut]
+    if cut < len(cleaned) and cleaned[cut].isascii() and cleaned[cut].isalnum():
+        last_space = prefix.rfind(" ")
+        if last_space > len(prefix) // 2:
+            prefix = prefix[:last_space]
+    return prefix.rstrip(" ,;:-/(") + "…"
+
+
 def github_get(url: str) -> object:
     headers = {
         "Accept": "application/vnd.github+json",
@@ -106,6 +152,7 @@ def fetch_live_stats() -> dict | None:
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
                 continue
 
+        cached = load_cache()
         total_bytes = sum(lang_bytes.values())
         languages = []
         if total_bytes > 0:
@@ -126,21 +173,33 @@ def fetch_live_stats() -> dict | None:
                     }
                 )
 
-        target_info = next((r for r in repos if r.get("name") == TARGET_REPO), None)
-        if target_info:
-            repo_data = {
-                "name": TARGET_REPO,
-                "description": str(
-                    target_info.get("description")
-                    or "Declarative NixOS Flakes + Niri scrollable-tiling Wayland configuration"
-                )[:74],
-                "language": str(target_info.get("language") or "Nix"),
-                "stars": int(target_info.get("stargazers_count") or 0),
-                "forks": int(target_info.get("forks_count") or 0),
-                "updated": str(target_info.get("pushed_at") or "")[:10] or "2026-12-24",
-            }
-        else:
-            repo_data = load_cache()["repo"]
+        repos_by_lower = {str(r.get("name") or "").lower(): r for r in repos if isinstance(r, dict)}
+        cached_repos = cached.get("repos") or {}
+        featured_data: dict[str, dict] = {}
+        for spec in FEATURED_REPOS:
+            target_name = spec["name"]
+            info = repos_by_lower.get(target_name.lower())
+            if info:
+                raw_desc = str(info.get("description") or spec["default_desc"])
+                featured_data[target_name] = {
+                    "name": str(info.get("name") or target_name),
+                    "description": truncate_display(raw_desc, 94),
+                    "language": str(info.get("language") or spec["default_lang"]),
+                    "stars": int(info.get("stargazers_count") or 0),
+                    "forks": int(info.get("forks_count") or 0),
+                    "updated": str(info.get("pushed_at") or "")[:10] or "2026-12-24",
+                }
+            elif target_name in cached_repos:
+                featured_data[target_name] = cached_repos[target_name]
+            else:
+                featured_data[target_name] = {
+                    "name": target_name,
+                    "description": truncate_display(spec["default_desc"], 94),
+                    "language": spec["default_lang"],
+                    "stars": 0,
+                    "forks": 0,
+                    "updated": "2026-12-24",
+                }
 
         return {
             "updated": str(user.get("updated_at") or "")[:10] or "2026-12-24",
@@ -148,8 +207,8 @@ def fetch_live_stats() -> dict | None:
             "public_repos": int(user.get("public_repos") or len(own_repos)),
             "total_stars": total_stars,
             "total_forks": total_forks,
-            "repo": repo_data,
-            "languages": languages or load_cache()["languages"],
+            "repos": featured_data,
+            "languages": languages or cached.get("languages", []),
         }
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
         print(f"[warn] Live GitHub fetch failed ({exc}); using cached stats.")
@@ -176,7 +235,6 @@ def render_stats_svg(theme_name: str, stats: dict) -> str:
         for label, val, x, y in metric_cards
     )
 
-    # Top languages bars on right column
     lang_rows = []
     bar_x = 468
     bar_w = 382
@@ -197,7 +255,6 @@ def render_stats_svg(theme_name: str, stats: dict) -> str:
         )
     langs_svg = "\n".join(lang_rows)
 
-    # Thermal efficiency bar (Carnot joke: 38.0%)
     eff_pct = 38.0
     eff_track_w = 378
     eff_fill_w = eff_track_w * (eff_pct / 100.0)
@@ -255,22 +312,40 @@ def render_stats_svg(theme_name: str, stats: dict) -> str:
 """
 
 
-def render_repo_card_svg(theme_name: str, repo: dict) -> str:
+def render_pills(pills: list[str], p: dict[str, str]) -> str:
+    """Place right-aligned rounded pills from x=858 leftward with dynamic widths."""
+    elements = []
+    right = 858
+    for label in reversed(pills):
+        w = max(52, int(len(label) * 7.2 + 24))
+        x = right - w
+        cx = x + w / 2.0
+        elements.append(
+            f'  <rect x="{x}" y="18" width="{w}" height="22" rx="11" '
+            f'fill="{p["pill_bg"]}" stroke="{p["accent2"]}" stroke-width="0.9" />\n'
+            f'  <text x="{cx:.1f}" y="33" text-anchor="middle" class="mono pill">{html.escape(label)}</text>'
+        )
+        right = x - 8
+    return "\n".join(reversed(elements))
+
+
+def render_repo_card_svg(theme_name: str, repo: dict, pills: list[str]) -> str:
     p = THEMES[theme_name]
     name = html.escape(str(repo["name"]))
-    desc = html.escape(str(repo["description"]))
+    desc = html.escape(truncate_display(str(repo["description"]), 94))
     lang = html.escape(str(repo.get("language") or "Nix"))
     lang_color = LANG_COLORS.get(str(repo.get("language") or "Nix"), p["accent"])
     stars = int(repo.get("stars") or 0)
     forks = int(repo.get("forks") or 0)
     updated = html.escape(str(repo.get("updated") or "2026-12-24"))
+    pills_svg = render_pills(pills, p)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-label="Pinned Repository: MinzeKoi/{name}">
   <style>
     .mono {{ font-family: {FONT_STACK}; }}
     .owner {{ font-size: 14px; fill: {p["muted"]}; }}
     .repo {{ font-size: 15.5px; font-weight: 700; fill: {p["accent"]}; }}
-    .desc {{ font-size: 12.5px; fill: {p["text"]}; }}
+    .desc {{ font-size: 12.2px; fill: {p["text"]}; }}
     .meta {{ font-size: 11.5px; fill: {p["muted"]}; }}
     .pill {{ font-size: 10.5px; font-weight: 600; fill: {p["accent"]}; }}
   </style>
@@ -287,12 +362,7 @@ def render_repo_card_svg(theme_name: str, repo: dict) -> str:
   <text x="50" y="34" class="mono"><tspan class="owner">MinzeKoi / </tspan><tspan class="repo">{name}</tspan></text>
 
   <!-- Right Tag Pills -->
-  <rect x="650" y="18" width="66" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["accent2"]}" stroke-width="0.9" />
-  <text x="683" y="33" text-anchor="middle" class="mono pill">Flakes</text>
-  <rect x="724" y="18" width="54" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["accent2"]}" stroke-width="0.9" />
-  <text x="751" y="33" text-anchor="middle" class="mono pill">Niri</text>
-  <rect x="786" y="18" width="72" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["accent2"]}" stroke-width="0.9" />
-  <text x="822" y="33" text-anchor="middle" class="mono pill">Wayland</text>
+{pills_svg}
 
   <!-- Description -->
   <text x="26" y="64" class="mono desc">{desc}</text>
@@ -300,8 +370,8 @@ def render_repo_card_svg(theme_name: str, repo: dict) -> str:
   <!-- Footer Metadata -->
   <circle cx="31" cy="89" r="5" fill="{lang_color}" />
   <text x="42" y="93" class="mono meta">{lang}</text>
-  <text x="108" y="93" class="mono meta">★ {stars}</text>
-  <text x="172" y="93" class="mono meta">⑂ {forks}</text>
+  <text x="116" y="93" class="mono meta">★ {stars}</text>
+  <text x="180" y="93" class="mono meta">⑂ {forks}</text>
   <text x="854" y="93" text-anchor="end" class="mono meta">updated · {updated}</text>
 </svg>
 """
@@ -317,13 +387,27 @@ def main() -> None:
         stats = load_cache()
         print(f"Using cached stats from {CACHE_PATH}")
 
+    repos_map = stats.get("repos") or {}
+    if not repos_map and isinstance(stats.get("repo"), dict):
+        repos_map = {stats["repo"]["name"]: stats["repo"]}
+
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         stats_path = ASSETS_DIR / f"nix-stats-{theme}.svg"
         stats_path.write_text(render_stats_svg(theme, stats), encoding="utf-8")
-        repo_path = ASSETS_DIR / f"nix-repo-card-{theme}.svg"
-        repo_path.write_text(render_repo_card_svg(theme, stats["repo"]), encoding="utf-8")
-        print(f"Wrote {stats_path} and {repo_path}")
+        print(f"Wrote {stats_path}")
+        for spec in FEATURED_REPOS:
+            repo_info = repos_map.get(spec["name"]) or {
+                "name": spec["name"],
+                "description": spec["default_desc"],
+                "language": spec["default_lang"],
+                "stars": 0,
+                "forks": 0,
+                "updated": stats.get("updated", "2026-12-24"),
+            }
+            repo_path = ASSETS_DIR / f"{spec['asset_prefix']}-{theme}.svg"
+            repo_path.write_text(render_repo_card_svg(theme, repo_info, spec["pills"]), encoding="utf-8")
+            print(f"Wrote {repo_path}")
 
 
 if __name__ == "__main__":
