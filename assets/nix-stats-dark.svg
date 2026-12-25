@@ -60,8 +60,8 @@
   <circle cx="473" cy="80" r="4.5" fill="#E34C26" />
   <text x="486" y="84" class="mono l-name">HTML</text>
   <rect x="582" y="74" width="206" height="10" rx="5" fill="#21262D" />
-  <rect x="582" y="74" width="192.4" height="10" rx="5" fill="#E34C26" />
-  <text x="850" y="84" text-anchor="end" class="mono l-pct">93.4%</text>
+  <rect x="582" y="74" width="192.2" height="10" rx="5" fill="#E34C26" />
+  <text x="850" y="84" text-anchor="end" class="mono l-pct">93.3%</text>
   <circle cx="473" cy="108" r="4.5" fill="#5277C3" />
   <text x="486" y="112" class="mono l-name">Python</text>
   <rect x="582" y="102" width="206" height="10" rx="5" fill="#21262D" />

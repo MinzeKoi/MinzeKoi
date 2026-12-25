@@ -11,7 +11,7 @@
       "language": "Python",
       "stars": 6,
       "forks": 2,
-      "updated": "2026-12-24"
+      "updated": "2026-12-25"
     },
     "NixOS-Configuration-Public": {
       "name": "NixOS-Configuration-Public",
@@ -25,7 +25,7 @@
   "languages": [
     {
       "name": "HTML",
-      "pct": 93.4,
+      "pct": 93.3,
       "color": "#E34C26"
     },
     {
