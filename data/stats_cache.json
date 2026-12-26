@@ -11,7 +11,7 @@
       "language": "Python",
       "stars": 6,
       "forks": 2,
-      "updated": "2026-12-25"
+      "updated": "2026-12-26"
     },
     "NixOS-Configuration-Public": {
       "name": "NixOS-Configuration-Public",
@@ -30,7 +30,7 @@
     },
     {
       "name": "Python",
-      "pct": 6.5,
+      "pct": 6.6,
       "color": "#5277C3"
     },
     {
@@ -39,14 +39,14 @@
       "color": "#8B949E"
     },
     {
+      "name": "JavaScript",
+      "pct": 0.1,
+      "color": "#E0AF68"
+    },
+    {
       "name": "Nix",
       "pct": 0.0,
       "color": "#7EBAE4"
-    },
-    {
-      "name": "Dart",
-      "pct": 0.0,
-      "color": "#8B949E"
     },
     {
       "name": "Other",
