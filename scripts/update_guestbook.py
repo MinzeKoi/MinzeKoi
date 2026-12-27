@@ -63,8 +63,16 @@ def extract_entry(event: dict) -> dict[str, str] | None:
     body = str(issue.get("body") or "")
 
     sections = parse_issue_form(body)
-    raw_distro = sections.get("os / distro", "")
-    raw_message = sections.get("message", "")
+    raw_distro = (
+        sections.get("系统 / os · distro")
+        or sections.get("os / distro")
+        or next((v for k, v in sections.items() if "distro" in k or "系统" in k), "")
+    )
+    raw_message = (
+        sections.get("留言 / message")
+        or sections.get("message")
+        or next((v for k, v in sections.items() if "message" in k or "留言" in k), "")
+    )
 
     if not raw_message:
         # Fallback for issues opened directly without the Issue Form template.
@@ -73,8 +81,8 @@ def extract_entry(event: dict) -> dict[str, str] | None:
             fallback_title = ""
         raw_message = body.strip() or fallback_title
 
-    distro = sanitize(raw_distro, MAX_DISTRO_LEN, "Unknown OS")
-    message = sanitize(raw_message, MAX_MESSAGE_LEN, "Visited via SSH!")
+    distro = sanitize(raw_distro, MAX_DISTRO_LEN, "未知系统 / Unknown")
+    message = sanitize(raw_message, MAX_MESSAGE_LEN, "到此一游 · Visited via SSH!")
     today = datetime.now(TZ_UTC8).strftime("%Y-%m-%d")
 
     return {
@@ -89,9 +97,9 @@ def render_table(entries: list[dict[str, str]]) -> str:
     total = len(entries)
     visible = entries[:MAX_DISPLAYED]
     lines = [
-        f"> Total signed sessions: **{total}** (showing latest {len(visible)})",
+        f"> 共记录 **{total}** 条留言（显示最新 {len(visible)} 条） · Total signed sessions: **{total}** (showing latest {len(visible)})",
         "",
-        "| TTY | USER | DISTRO | DATE | MESSAGE |",
+        "| TTY | 用户 / User | 系统 / Distro | 日期 / Date | 留言 / Message |",
         "| :--- | :--- | :--- | :--- | :--- |",
     ]
     for idx, entry in enumerate(visible):

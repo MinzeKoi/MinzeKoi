@@ -9,20 +9,20 @@
 
 <!-- Interactive Theme & Quote Switcher -->
 <p>
-  <sub>Switch terminal accent:</sub>&nbsp;
-  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+nix&body=Switch+terminal+accent+to+Nix+Ice.">
+  <sub>切换终端配色 · Switch accent:</sub>&nbsp;
+  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+nix&body=%E5%88%87%E6%8D%A2%E7%BB%88%E7%AB%AF%E9%85%8D%E8%89%B2%E4%B8%BA+Nix+Ice%E3%80%82Switch+terminal+accent+to+Nix+Ice.">
     <img src="https://img.shields.io/badge/Nix_Ice-7EBAE4?style=flat-square&labelColor=161B22" alt="Nix Ice Theme" />
   </a>
-  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+niri&body=Switch+terminal+accent+to+Niri+Mint.">
+  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+niri&body=%E5%88%87%E6%8D%A2%E7%BB%88%E7%AB%AF%E9%85%8D%E8%89%B2%E4%B8%BA+Niri+Mint%E3%80%82Switch+terminal+accent+to+Niri+Mint.">
     <img src="https://img.shields.io/badge/Niri_Mint-73DACA?style=flat-square&labelColor=161B22" alt="Niri Mint Theme" />
   </a>
-  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+thermal&body=Switch+terminal+accent+to+Thermal+Amber.">
+  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+thermal&body=%E5%88%87%E6%8D%A2%E7%BB%88%E7%AB%AF%E9%85%8D%E8%89%B2%E4%B8%BA+Thermal+Amber%E3%80%82Switch+terminal+accent+to+Thermal+Amber.">
     <img src="https://img.shields.io/badge/Thermal_Amber-E0AF68?style=flat-square&labelColor=161B22" alt="Thermal Amber Theme" />
   </a>
-  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+gemini&body=Switch+terminal+accent+to+Gemini+Violet.">
+  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=theme%3A+gemini&body=%E5%88%87%E6%8D%A2%E7%BB%88%E7%AB%AF%E9%85%8D%E8%89%B2%E4%B8%BA+Gemini+Violet%E3%80%82Switch+terminal+accent+to+Gemini+Violet.">
     <img src="https://img.shields.io/badge/Gemini_Violet-BB9AF7?style=flat-square&labelColor=161B22" alt="Gemini Violet Theme" />
   </a>
-  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=quote%3A+random&body=Roll+a+new+terminal+quote.">
+  <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?labels=theme&title=quote%3A+random&body=%E9%9A%8F%E6%9C%BA%E5%88%87%E6%8D%A2%E4%B8%80%E5%8F%A5%E7%BB%88%E7%AB%AF%E8%AF%AD%E5%BD%95%E3%80%82Roll+a+new+terminal+quote.">
     <img src="https://img.shields.io/badge/Roll_Quote-5277C3?style=flat-square&labelColor=161B22" alt="Roll Random Quote" />
   </a>
 </p>
@@ -46,7 +46,7 @@
 
 ---
 
-### `❯ ls ~/projects  # Featured Repos & Desktop`
+### `❯ ls ~/projects  # 精选项目与桌面 · Featured Repos & Desktop`
 
 <div align="center">
 
@@ -74,7 +74,7 @@
 </div>
 
 <details>
-<summary><code>❯ niri msg outputs --screenshot  # 展开查看我的 Niri 桌面</code></summary>
+<summary><code>❯ niri msg outputs --screenshot  # 展开查看 Niri 桌面 · Expand Niri Desktop</code></summary>
 
 <br />
 
@@ -86,7 +86,7 @@
 
 ---
 
-### `❯ nix-stat --all --thermal`
+### `❯ nix-stat --all --thermal  # 统计与活动 · Stats & Activity`
 
 <div align="center">
 
@@ -130,35 +130,35 @@
 
 ---
 
-### `❯ last -n 8  # Visitor Guestbook`
+### `❯ last -n 8  # 访客留言板 · Visitor Guestbook`
 
 <p>
   <a href="https://github.com/MinzeKoi/MinzeKoi/issues/new?template=guestbook.yml&labels=guestbook&title=ssh+guest%40nixos">
-    <img src="https://img.shields.io/badge/%24_ssh_guest%40nixos_--sign-Click_to_Leave_a_Message-5277C3?style=for-the-badge&logo=gnubash&logoColor=white" alt="Sign Guestbook" />
+    <img src="https://img.shields.io/badge/%24_ssh_guest%40nixos_--sign-%E7%82%B9%E5%87%BB%E7%95%99%E8%A8%80_%C2%B7_Sign-5277C3?style=for-the-badge&logo=gnubash&logoColor=white" alt="点击留言 · Sign Guestbook" />
   </a>
 </p>
 
 <!-- GUESTBOOK:START -->
-> Total signed sessions: **1** (showing latest 1)
+> 共记录 **1** 条留言（显示最新 1 条） · Total signed sessions: **1** (showing latest 1)
 
-| TTY | USER | DISTRO | DATE | MESSAGE |
+| TTY | 用户 / User | 系统 / Distro | 日期 / Date | 留言 / Message |
 | :--- | :--- | :--- | :--- | :--- |
-| `pts/0` | <img src="https://github.com/MinzeKoi.png?size=36" width="18" height="18" alt="MinzeKoi" align="absmiddle" /> [@MinzeKoi](https://github.com/MinzeKoi) | `NixOS + Niri` | `2026-12-24` | Welcome! Everything here is declarative. |
+| `pts/0` | <img src="https://github.com/MinzeKoi.png?size=36" width="18" height="18" alt="MinzeKoi" align="absmiddle" /> [@MinzeKoi](https://github.com/MinzeKoi) | `NixOS + Niri` | `2026-12-24` | 欢迎！这里的一切都是声明式的。Welcome! Everything here is declarative. |
 <!-- GUESTBOOK:END -->
 
 ---
 
-### `❯ finger minzekoi  # Contacts & Links`
+### `❯ finger minzekoi  # 关于与链接 · Contacts & Links`
 
-| Field | Value |
+| 字段 / Field | 内容 / Value |
 | :--- | :--- |
-| `Login` | [@MinzeKoi](https://github.com/MinzeKoi) |
-| `Dotfiles` | [MinzeKoi/NixOS-Configuration-Public](https://github.com/MinzeKoi/NixOS-Configuration-Public) |
-| `School` | South China University of Technology (SCUT) |
-| `Major` | Energy and Power Engineering |
+| `登录 / Login` | [@MinzeKoi](https://github.com/MinzeKoi) |
+| `配置 / Dotfiles` | [MinzeKoi/NixOS-Configuration-Public](https://github.com/MinzeKoi/NixOS-Configuration-Public) |
+| `学校 / School` | 华南理工大学（SCUT）· South China University of Technology |
+| `专业 / Major` | 能源与动力工程 · Energy and Power Engineering |
 
 ---
 
 <div align="center">
-  <sub><code>[ok] built with NixOS · Niri · VibeCoding (Gemini) · η = 1 - Tc/Th — EOF</code></sub>
+  <sub><code>[ok] 基于 NixOS · Niri · VibeCoding (Gemini) 构建 · Built with NixOS · η = 1 - Tc/Th — EOF</code></sub>
 </div>

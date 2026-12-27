@@ -51,7 +51,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: `[ok] applied \`${title}\` — thanks @${user}!`,
+              body: `[ok] 已应用 \`${title}\`，感谢 @${user}！ Applied — thanks!`,
             });
             await github.rest.issues.update({
               owner: context.repo.owner,

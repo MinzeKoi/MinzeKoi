@@ -23,6 +23,10 @@ FEATURED_REPOS: list[dict] = [
         "asset_prefix": "repo-swipe-review",
         "pills": ["AI Study", "Cards", "Skill"],
         "default_desc": "AI-led swipeable card-stream study skill 把厚厚的 PDF 和长讲义，拆成一叠能左右滑的交互式 HTML 课程。",
+        "bilingual_desc": [
+            "把厚厚的 PDF 和长讲义，拆成一叠能左右滑的交互式 HTML 课程（AI 学习卡片 Skill）",
+            "AI-led swipeable card-stream study skill turning PDFs & notes into interactive HTML.",
+        ],
         "default_lang": "Python",
     },
     {
@@ -30,6 +34,10 @@ FEATURED_REPOS: list[dict] = [
         "asset_prefix": "nix-repo-card",
         "pills": ["Flakes", "Niri", "Wayland"],
         "default_desc": "Declarative NixOS Flakes + Niri scrollable-tiling Wayland configuration",
+        "bilingual_desc": [
+            "多主机 NixOS Flakes + Home Manager + Niri + Noctalia 声明式配置（脱敏公开版）",
+            "Multi-host NixOS Flakes + Home Manager + Niri + Noctalia config (sanitized release).",
+        ],
         "default_lang": "Nix",
     },
 ]
@@ -329,10 +337,24 @@ def render_pills(pills: list[str], p: dict[str, str]) -> str:
     return "\n".join(reversed(elements))
 
 
-def render_repo_card_svg(theme_name: str, repo: dict, pills: list[str]) -> str:
+def render_repo_card_svg(
+    theme_name: str,
+    repo: dict,
+    pills: list[str],
+    bilingual_desc: list[str] | None = None,
+) -> str:
     p = THEMES[theme_name]
     name = html.escape(str(repo["name"]))
-    desc = html.escape(truncate_display(str(repo["description"]), 94))
+    if bilingual_desc and len(bilingual_desc) == 2:
+        desc_primary = html.escape(bilingual_desc[0])
+        desc_secondary = html.escape(bilingual_desc[1])
+        desc_svg = (
+            f'  <text x="26" y="61" class="mono desc">{desc_primary}</text>\n'
+            f'  <text x="26" y="83" class="mono desc-sub">{desc_secondary}</text>'
+        )
+    else:
+        desc = html.escape(truncate_display(str(repo["description"]), 94))
+        desc_svg = f'  <text x="26" y="68" class="mono desc">{desc}</text>'
     lang = html.escape(str(repo.get("language") or "Nix"))
     lang_color = LANG_COLORS.get(str(repo.get("language") or "Nix"), p["accent"])
     stars = int(repo.get("stars") or 0)
@@ -340,18 +362,19 @@ def render_repo_card_svg(theme_name: str, repo: dict, pills: list[str]) -> str:
     updated = html.escape(str(repo.get("updated") or "2026-12-24"))
     pills_svg = render_pills(pills, p)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="114" viewBox="0 0 880 114" role="img" aria-label="Pinned Repository: MinzeKoi/{name}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="134" viewBox="0 0 880 134" role="img" aria-label="Pinned Repository: MinzeKoi/{name}">
   <style>
     .mono {{ font-family: {FONT_STACK}; }}
     .owner {{ font-size: 14px; fill: {p["muted"]}; }}
     .repo {{ font-size: 15.5px; font-weight: 700; fill: {p["accent"]}; }}
     .desc {{ font-size: 12.2px; fill: {p["text"]}; }}
+    .desc-sub {{ font-size: 11.4px; fill: {p["muted"]}; }}
     .meta {{ font-size: 11.5px; fill: {p["muted"]}; }}
     .pill {{ font-size: 10.5px; font-weight: 600; fill: {p["accent"]}; }}
   </style>
 
-  <rect x="2" y="2" width="876" height="110" rx="12" ry="12" fill="{p["card_bg"]}" stroke="{p["accent2"]}" stroke-width="1.4" />
-  <rect x="2" y="18" width="4" height="78" rx="2" fill="{p["accent"]}" />
+  <rect x="2" y="2" width="876" height="130" rx="12" ry="12" fill="{p["card_bg"]}" stroke="{p["accent2"]}" stroke-width="1.4" />
+  <rect x="2" y="18" width="4" height="98" rx="2" fill="{p["accent"]}" />
 
   <!-- Repo Icon -->
   <g transform="translate(24, 21)" fill="none" stroke="{p["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -365,14 +388,14 @@ def render_repo_card_svg(theme_name: str, repo: dict, pills: list[str]) -> str:
 {pills_svg}
 
   <!-- Description -->
-  <text x="26" y="64" class="mono desc">{desc}</text>
+{desc_svg}
 
   <!-- Footer Metadata -->
-  <circle cx="31" cy="89" r="5" fill="{lang_color}" />
-  <text x="42" y="93" class="mono meta">{lang}</text>
-  <text x="116" y="93" class="mono meta">★ {stars}</text>
-  <text x="180" y="93" class="mono meta">⑂ {forks}</text>
-  <text x="854" y="93" text-anchor="end" class="mono meta">updated · {updated}</text>
+  <circle cx="31" cy="109" r="5" fill="{lang_color}" />
+  <text x="42" y="113" class="mono meta">{lang}</text>
+  <text x="116" y="113" class="mono meta">★ {stars}</text>
+  <text x="180" y="113" class="mono meta">⑂ {forks}</text>
+  <text x="854" y="113" text-anchor="end" class="mono meta">updated · {updated}</text>
 </svg>
 """
 
@@ -406,7 +429,10 @@ def main() -> None:
                 "updated": stats.get("updated", "2026-12-24"),
             }
             repo_path = ASSETS_DIR / f"{spec['asset_prefix']}-{theme}.svg"
-            repo_path.write_text(render_repo_card_svg(theme, repo_info, spec["pills"]), encoding="utf-8")
+            repo_path.write_text(
+                render_repo_card_svg(theme, repo_info, spec["pills"], spec.get("bilingual_desc")),
+                encoding="utf-8",
+            )
             print(f"Wrote {repo_path}")
 
 

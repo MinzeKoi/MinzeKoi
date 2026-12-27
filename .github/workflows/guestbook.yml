@@ -50,7 +50,7 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: `[ok] session logged to \`/var/log/wtmp\` — thanks @${user}!`,
+              body: `[ok] 留言已写入 \`/var/log/wtmp\`，感谢 @${user}！ Session logged — thanks!`,
             });
             await github.rest.issues.update({
               owner: context.repo.owner,

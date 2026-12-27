@@ -1,26 +1,28 @@
-name: "Terminal Guestbook ($ ssh guest@nixos)"
-description: "Sign MinzeKoi's profile guestbook — your entry will be appended to $ last -n 8 automatically."
+name: "终端留言板 · Terminal Guestbook ($ ssh guest@nixos)"
+description: "在 MinzeKoi 主页终端留言，提交后将自动写入 $ last -n 8。Sign the guestbook — appended automatically."
 title: "ssh guest@nixos"
 labels: ["guestbook"]
 body:
   - type: markdown
     attributes:
       value: |
+        感谢来访！填写下面两项并提交此 Issue，GitHub Actions 会自动将留言记录到 `README.md` 的 `$ last -n 8` 中并关闭此 Issue。
+
         Thanks for stopping by! Fill in the fields below and submit this issue.
         GitHub Actions will log your session into `README.md` (`$ last -n 8`) and automatically close this issue.
   - type: input
     id: distro
     attributes:
-      label: OS / Distro
-      description: What OS or distro are you running? (optional, max 20 chars)
+      label: 系统 / OS · Distro
+      description: 你正在使用什么系统或发行版？（选填，最多 20 字）/ What OS or distro are you running? (optional, max 20 chars)
       placeholder: NixOS / Arch / macOS / Windows
     validations:
       required: false
   - type: input
     id: message
     attributes:
-      label: Message
-      description: Leave a short note for the terminal log (max 60 chars, plain text).
-      placeholder: Nice NixOS + Niri setup!
+      label: 留言 / Message
+      description: 留下一句简短的终端留言（纯文本，最多 60 字，中英文皆可）/ Leave a short plain-text note (max 60 chars).
+      placeholder: 很酷的 NixOS + Niri 配置！Nice NixOS + Niri setup!
     validations:
       required: true
