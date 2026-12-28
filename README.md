@@ -143,7 +143,7 @@
 
 | TTY | 用户 / User | 系统 / Distro | 日期 / Date | 留言 / Message |
 | :--- | :--- | :--- | :--- | :--- |
-| `pts/0` | <img src="https://github.com/MinzeKoi.png?size=36" width="18" height="18" alt="MinzeKoi" align="absmiddle" /> [@MinzeKoi](https://github.com/MinzeKoi) | `NixOS + Niri` | `2026-12-24` | 欢迎！这里的一切都是声明式的。Welcome! Everything here is declarative. |
+| `pts/0` | <img src="https://github.com/MinzeKoi.png?size=36" width="18" height="18" alt="MinzeKoi" align="absmiddle" /> [@MinzeKoi](https://github.com/MinzeKoi) | `NixOS` | `2026-12-24` | 欢迎留言！。Welcome, Feel free to leave a comment! |
 <!-- GUESTBOOK:END -->
 
 ---
