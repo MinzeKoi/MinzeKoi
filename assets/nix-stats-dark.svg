@@ -28,12 +28,12 @@
   </g>
 
   <text x="20" y="24" class="mono hdr-cmd">$ nix-stat --all --thermal</text>
-  <text x="856" y="24" text-anchor="end" class="mono hdr">snapshot · 2026-12-24 · zero-cdn svg</text>
+  <text x="856" y="24" text-anchor="end" class="mono hdr">snapshot · 2026-12-30 · zero-cdn svg</text>
 
   <!-- Left Half: Metric Grid -->
   <rect x="28" y="62" width="182" height="54" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1" />
   <text x="42" y="82" class="mono m-label">TOTAL STARS</text>
-  <text x="42" y="104" class="mono m-val">9</text>
+  <text x="42" y="104" class="mono m-val">10</text>
   <rect x="224" y="62" width="182" height="54" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1" />
   <text x="238" y="82" class="mono m-label">PUBLIC REPOS</text>
   <text x="238" y="104" class="mono m-val">9</text>
