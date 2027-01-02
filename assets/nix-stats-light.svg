@@ -77,10 +77,10 @@
   <rect x="582" y="158" width="206" height="10" rx="5" fill="#E1E6EC" />
   <rect x="582" y="158" width="4.0" height="10" rx="5" fill="#E0AF68" />
   <text x="850" y="168" text-anchor="end" class="mono l-pct"> 0.1%</text>
-  <circle cx="473" cy="192" r="4.5" fill="#7EBAE4" />
-  <text x="486" y="196" class="mono l-name">Nix</text>
+  <circle cx="473" cy="192" r="4.5" fill="#563D7C" />
+  <text x="486" y="196" class="mono l-name">CSS</text>
   <rect x="582" y="186" width="206" height="10" rx="5" fill="#E1E6EC" />
-  <rect x="582" y="186" width="4.0" height="10" rx="5" fill="#7EBAE4" />
+  <rect x="582" y="186" width="4.0" height="10" rx="5" fill="#563D7C" />
   <text x="850" y="196" text-anchor="end" class="mono l-pct"> 0.0%</text>
   <circle cx="473" cy="220" r="4.5" fill="#8B949E" />
   <text x="486" y="224" class="mono l-name">Other</text>
